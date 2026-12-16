@@ -75,11 +75,11 @@ jobs:
       # client that no longer matches the committed schema.
 
       - name: setup node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          node-version-file: .node-version
+          check-latest: true
+          package-manager-cache: false
 
       - name: install frontend deps
         working-directory: frontend

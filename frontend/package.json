@@ -55,5 +55,13 @@
     "hono": "^4.12.25",
     "js-yaml": "^4.2.0",
     "cross-spawn": "^7.1.1"
+  },
+  "engines": {
+    "npm": ">=11.19.0"
+  },
+  "allowScripts": {
+    "npm": false,
+    "unrs-resolver@1.12.2": false,
+    "fsevents@2.3.3": false
   }
 }

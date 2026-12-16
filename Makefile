@@ -132,7 +132,7 @@ frontend-gen-api:
 # in case an unrelated local project holds 3000/8000.
 #
 # Local preconditions: (1) the Chromium binary is installed once with
-# `cd frontend && npx playwright install chromium`; (2) the `make dev` stack must
+# `cd frontend && node_modules/.bin/playwright install chromium`; (2) the `make dev` stack must
 # be DOWN on the default ports (e2e starts its OWN smoke-configured servers and
 # fails loudly on a port clash, so it no longer silently reuses a dev server), or
 # set E2E_FRONTEND_PORT / E2E_BACKEND_PORT to free ports. Do NOT `make up` to

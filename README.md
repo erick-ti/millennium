@@ -41,7 +41,7 @@ A modular Django monolith (apps: `core`, `cards`, `pricing`, `portfolio`, `colle
 
 ## Quickstart
 
-Prerequisites: Docker (with Compose), plus [uv](https://github.com/astral-sh/uv) and Node.js if you want to run lint, tests, or tooling on the host.
+Prerequisites: Docker (with Compose), plus [uv](https://github.com/astral-sh/uv) and Node.js if you want to run lint, tests, or tooling on the host. Use the Node major in [`.node-version`](.node-version) with npm 11.19.0 or later; [frontend/README.md](frontend/README.md) covers the install policy.
 
 ```bash
 make dev        # docker compose up: postgres + redis + backend + celery worker + beat + frontend
