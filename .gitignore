@@ -80,4 +80,7 @@ docs/hetzner-deploy-runbook.md
 # stays committable.
 !ROADMAP.md
 
+# Credential-free project install policy overrides the global npmrc ignore.
+!/frontend/.npmrc
+
 # Note: keep uv.lock checked in for reproducible builds, do not ignore it.

@@ -17,7 +17,9 @@ WORKDIR /app
 # are darwin-arm64; the container needs linux-x64-musl). This is the Node
 # equivalent of the backend's rule that its venv lives outside the bind mount,
 # at /opt/venv rather than inside /app (invariant 8 in ARCHITECTURE.md).
-COPY package.json package-lock.json ./
+# .npmrc carries the install policy (see README.md) and must be in this layer:
+# the later `COPY . .` comes after the install.
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 
 COPY . .
@@ -31,7 +33,7 @@ CMD ["npm", "run", "dev", "--", "-H", "0.0.0.0"]
 
 # --- build: produce the standalone production bundle ------------------------
 # Deliberately NOT `FROM dev`: the build stage's libc must MATCH the runtime's
-# (both node:24-slim/glibc). `npm ci` selects native-addon binaries by the
+# (both node:*-slim, glibc). `npm ci` selects native-addon binaries by the
 # INSTALL platform, but the addon loads by the RUNTIME libc. Next itself
 # ships sharp as an optionalDependency, so an alpine (musl) build stage traces
 # @img/sharp-linuxmusl-* into .next/standalone and the first next/image use
@@ -41,7 +43,8 @@ FROM node:26-slim AS build
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
+# Same install policy as the dev stage.
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 
 COPY . .
