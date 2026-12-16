@@ -104,10 +104,8 @@ jobs:
     # that the baked /api/* rewrite forwards to BACKEND_URL, exercised against a
     # stub aliased to the baked hostname (the e2e suite runs `next start` from
     # source, never this standalone image, so the image's proxy and asset paths
-    # are otherwise unguarded). Not covered: the native-addon libc match (sharp)
-    # loads lazily only on a /_next/image request and the app has no next/image
-    # usage, so neither the build nor this smoke exercises it; the node:24-slim
-    # build stage is the structural guard there (revisit if next/image is added).
+    # are otherwise unguarded). Loading sharp separately checks the native-addon
+    # libc match even though the app does not yet use next/image.
     name: frontend image
     runs-on: ubuntu-latest
     steps:
@@ -131,6 +129,11 @@ jobs:
             BACKEND_URL=http://backend:8000
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,scope=frontend,mode=max
+
+      - name: check runtime and native image library
+        run: |
+          docker run --rm --network none millennium-frontend:ci node --version
+          docker run --rm --network none millennium-frontend:ci node -e 'require("sharp")'
 
       - name: boot + proxy smoke
         run: |
